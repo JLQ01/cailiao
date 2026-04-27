@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", "SimSun", sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+}
+
+.book-container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid #34495e;
+    padding-bottom: 10px;
+}
+
+.search-box {
+    margin-bottom: 20px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.toc-item {
+    padding: 10px 12px;
+    margin: 4px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.toc-item:hover {
+    background: #34495e;
+}
+
+.toc-item.active {
+    background: #3498db;
+    font-weight: bold;
+}
+
+.book-content {
+    flex: 1;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+}
+
+.book {
+    perspective: 1500px;
+    height: 100%;
+}
+
+.page-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.chapter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding: 40px;
+    background: #fff;
+    transform-origin: center left;
+    transition: transform 0.8s ease;
+    backface-visibility: hidden;
+    overflow-y: auto;
+}
+
+.chapter.active {
+    transform: rotateY(0deg);
+    z-index: 10;
+}
+
+.chapter.flipped {
+    transform: rotateY(-180deg);
+    z-index: 5;
+}
+
+.chapter.next {
+    transform: rotateY(180deg);
+    z-index: 5;
+}
+
+.chapter h1 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3498db;
+}
+
+.chapter h3 {
+    color: #2980b9;
+    margin: 18px 0 8px;
+}
+
+.chapter-body {
+    line-height: 1.8;
+    color: #333;
+}
+
+.chapter-body a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.chapter-body a:hover {
+    text-decoration: underline;
+}
+
+.chapter-body ul {
+    margin-left: 24px;
+    margin-bottom: 12px;
+}
+
+.page-buttons {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.page-buttons button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.page-buttons button:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+.highlight {
+    background: #ffe600;
+    padding: 2px 3px;
+    border-radius: 3px;
+}
